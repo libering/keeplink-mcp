@@ -8,10 +8,9 @@
 
 `scripts/check_version.py` 檢查 KeepLink 的版本在多個來源一致，並確認「能力 A 接線」未被改回寫死。它是 pre-commit hook 與 CI 共用的單一檢查腳本，純標準庫、最小環境可跑（Python 3.10+ 乾淨環境，不需安裝專案 runtime）。
 
-**納管的 3 個 Manual 來源**（版本須彼此一致）：
+**納管的 2 個 Manual 來源**（版本須彼此一致）：
 - `src/keeplink_mcp/__init__.py` 的 `__version__`（權威來源）
 - `README.md` 頂部版本字串
-- `docs/handoverbook.md` 頂部當前版本標記
 
 **能力 A 接線的結構檢查**（純文字 regex，不執行 app、不解析 toml）：
 - `pyproject.toml` 須用 `dynamic = ["version"]`（禁行首靜態 `version=`）
@@ -45,8 +44,7 @@
   "authoritative": "1.2.0",
   "sources": [
     {"name": "src/keeplink_mcp/__init__.py", "version": "1.2.0"},
-    {"name": "README.md", "version": "1.2.0"},
-    {"name": "docs/handoverbook.md", "version": "1.2.0"}
+    {"name": "README.md", "version": "1.2.0"}
   ],
   "mismatches": {},
   "invalid_format": {},

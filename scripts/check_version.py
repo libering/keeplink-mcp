@@ -49,10 +49,6 @@ REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 # Semver_Format：語意化版本字串格式，供判定層驗證來源版本合法性。
 SEMVER_PATTERN: re.Pattern[str] = re.compile(r"^\d+\.\d+\.\d+$")
 
-# handoverbook 當前版本標記只允許出現在檔首標頭區塊；僅掃描前 N 行以避開
-# 檔案後段的 Historical_Version_Reference（歷史版本記錄），防止誤判。
-HEADER_SCAN_LINES: int = 10
-
 
 # ---------------------------------------------------------------------------
 # 資料結構（Data structures）
@@ -67,7 +63,7 @@ class VersionSource:
     （Derived 接線改由結構檢查層驗證，不再擷取其執行值）。
 
     Attributes:
-        name: 顯示名，如 "src/keeplink_mcp/__init__.py"、"docs/handoverbook.md"。
+        name: 顯示名，如 "src/keeplink_mcp/__init__.py"、"README.md"。
         version: 從該來源擷取出的版本字串。
     """
 
@@ -103,7 +99,7 @@ class CheckResult:
 
     Attributes:
         authoritative: 權威版本（來自 __init__.py 的 __version__）。
-        sources: 已成功擷取的來源清單（修正後為 3 個 Manual）。
+        sources: 已成功擷取的來源清單（handoverbook 已退役後為 2 個 Manual）。
         ok: 全部來源 == 權威、皆合法 semver，且 structure_errors 為空時為 True。
         mismatches: {來源名: 版本}，僅列不等於 authoritative 者。
         invalid_format: {來源名: 版本}，僅列違反 Semver_Format 者。
@@ -128,7 +124,7 @@ class CheckResult:
 def _read_source(path: Path) -> str:
     """共用讀檔 helper：明確 encoding="utf-8" 讀檔，失敗 raise ValueError。
 
-    DRY：三個 extractor 共用此讀檔邏輯，各自負責自己的 regex 擷取。
+    DRY：各 extractor 共用此讀檔邏輯，各自負責自己的 regex 擷取。
     跨平台：以 pathlib 傳入的 path 讀取，encoding 明確指定確保行為一致。
 
     Args:
@@ -187,30 +183,6 @@ def extract_readme_version(repo_root: Path) -> str:
     match = re.search(r"Version:\s*(\d+\.\d+\.\d+)", content)
     if match is None:
         raise ValueError(f"在 {path} 找不到 README 版本字串")
-    return match.group(1)
-
-
-def extract_handoverbook_version(repo_root: Path) -> str:
-    """擷取 handoverbook 當前版本標記（Handoverbook_Current_Marker，Manual 來源）。
-
-    只掃描檔首前 ``HEADER_SCAN_LINES`` 行，以 regex ``版本：v(\\d+\\.\\d+\\.\\d+)``
-    取第一個命中，避開檔案後段的 Historical_Version_Reference。
-
-    Args:
-        repo_root: repo 根目錄。
-
-    Returns:
-        當前版本標記的版本字串。
-
-    Raises:
-        ValueError: 前 N 行內找不到當前版本標記時（fail-fast，不 fallback 掃全檔、不回空值）。
-    """
-    path = repo_root / "docs" / "handoverbook.md"
-    content = _read_source(path)
-    header = "\n".join(content.splitlines()[:HEADER_SCAN_LINES])
-    match = re.search(r"版本：v(\d+\.\d+\.\d+)", header)
-    if match is None:
-        raise ValueError(f"在 {path} 前 {HEADER_SCAN_LINES} 行找不到當前版本標記")
     return match.group(1)
 
 
@@ -297,12 +269,11 @@ def check_structure(repo_root: Path) -> list[str]:
 # ---------------------------------------------------------------------------
 
 # 集中維護的來源清單，供 no-args 預設檢查使用（Req 5.3 / 8.5）。
-# 每項為 2-tuple (顯示名, 擷取函式)，恰 3 項全為 Manual；順序即 fail-fast 的檢查順序。
+# 每項為 2-tuple (顯示名, 擷取函式)，恰 2 項全為 Manual；順序即 fail-fast 的檢查順序。
 # 首筆為權威來源 src/keeplink_mcp/__init__.py，不納入 pyproject/app metadata。
 SOURCE_SPECS: list[tuple[str, Callable[[Path], str]]] = [
     ("src/keeplink_mcp/__init__.py", extract_init_version),
     ("README.md", extract_readme_version),
-    ("docs/handoverbook.md", extract_handoverbook_version),
 ]
 
 
