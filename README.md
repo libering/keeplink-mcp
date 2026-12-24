@@ -285,8 +285,9 @@ Everything's controlled via env vars (prefix `KEEPLINK_`):
 | `KEEPLINK_BASE_BACKOFF` | `300.0` | Base retry delay in seconds (doubles each time, 5min aligns with IA cooldown) |
 | `KEEPLINK_WORKER_CONCURRENCY` | `1` | How many tasks to process per poll cycle |
 | `KEEPLINK_POLL_INTERVAL` | `5.0` | Seconds between queue polls |
-| `KEEPLINK_IA_ACCESS_KEY` | — | Your IA S3 key (optional, for higher rate limits) |
-| `KEEPLINK_IA_SECRET_KEY` | — | Your IA S3 secret |
+| `KEEPLINK_IA_ACCESS_KEY` | — | Your IA S3 key (optional). When both keys are set, save requests send an `Authorization: LOW` header via SPN2. If only one is set, falls back to anonymous with a warning |
+| `KEEPLINK_IA_SECRET_KEY` | — | Your IA S3 secret. Must be set together with the access key (see above) |
+| `KEEPLINK_SPN2_TIMEOUT` | `120.0` | Total polling time limit in seconds for authenticated saves |
 | `KEEPLINK_LOG_LEVEL` | `INFO` | Log verbosity |
 | `KEEPLINK_LOG_FILE` | `./data/archiver.log` | Log file location |
 

@@ -38,6 +38,9 @@ class Config:
     # Internet Archive — keys read from environment, never hardcoded
     ia_access_key: str | None = os.getenv("KEEPLINK_IA_ACCESS_KEY")
     ia_secret_key: str | None = os.getenv("KEEPLINK_IA_SECRET_KEY")
+    # Total polling deadline (seconds) for an authenticated SPN2 save job;
+    # bounds how long a single capture may block the worker.
+    spn2_timeout_sec: float = float(os.getenv("KEEPLINK_SPN2_TIMEOUT", "120.0"))
 
     # Logging
     log_level: str = os.getenv("KEEPLINK_LOG_LEVEL", "INFO")

@@ -1,0 +1,354 @@
+{
+  "pbtResults": {
+    "5.2 撰寫 Property 1、2、5 的 property test": {
+      "status": "passed",
+      "lastRunTimestamp": 1794146398212
+    }
+  },
+  "executionHistory": {
+    "1.1 建立 spn2_client.py 的型別、常數與函式簽名": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138153144
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138252989
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794139555585
+      }
+    ],
+    "2.1 實作 save_with_keys 與輔助函式": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138154113
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794139626364
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140018039
+      }
+    ],
+    "3.1 在 config.py 新增 spn2_timeout_sec": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138154651
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794139627033
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140018226
+      }
+    ],
+    "3.2 在 archiver.py 接線路徑選擇": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138155728
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140037354
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145249442
+      }
+    ],
+    "4.1 讓 classify_error 辨識 Spn2Error": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138156118
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140037687
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145249829
+      }
+    ],
+    "5.1 撰寫 spn2_client 的 example 測試": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138157127
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140038704
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145250011
+      }
+    ],
+    "5.2 撰寫 Property 1、2、5 的 property test": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138157430
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145298621
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794146906837
+      }
+    ],
+    "5.3 撰寫 Property 4、6 的 property test 與分類 example 測試": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138157962
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794146936842
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794148473724
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794148856280
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149437100
+      }
+    ],
+    "5.4 撰寫 Archiver 的 Property 3、7 property test": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138158516
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145298712
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794147373546
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794147413347
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794148470964
+      }
+    ],
+    "5.5 撰寫 Archiver 整合測試": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138158754
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145298806
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794146906941
+      }
+    ],
+    "5.6 撰寫 Config 的 example 測試": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138159021
+      },
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140039161
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145298513
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794146907063
+      }
+    ],
+    "6. 檢查點 - 確認測試通過": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138159192
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149468133
+      }
+    ],
+    "7.1 更新 docs/handoverbook.md": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138159356
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794148856408
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149437941
+      }
+    ],
+    "7.2 同步 README 與 testing-manual 的環境變數說明": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138159510
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794148856524
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149438851
+      }
+    ],
+    "8.1 執行品質閘門": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794138159765
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149469002
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794151187727
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794151220465
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794153841878
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794153875593
+      },
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794155065381
+      }
+    ],
+    "1. 定義 spn2_client 介面與常數": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794139555988
+      }
+    ],
+    "2. 實作 spn2_client": [
+      {
+        "executionId": "ca6a40dc-26a8-45e4-bc36-e109c7080c87",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794140018120
+      }
+    ],
+    "3. Config 與 Archiver 接線": [
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145249658
+      }
+    ],
+    "4. 錯誤分類接點": [
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794145249908
+      }
+    ],
+    "5. 撰寫測試": [
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149437493
+      }
+    ],
+    "7. 更新文件": [
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794149439168
+      }
+    ],
+    "8. 最終驗證": [
+      {
+        "executionId": "d598fe92-fc88-4dd1-911d-7e803228dced",
+        "chatSessionId": "sess_49c29777-6dc9-4f40-b5fa-54a2e67d4197",
+        "timestamp": 1794155065572
+      }
+    ]
+  }
+}

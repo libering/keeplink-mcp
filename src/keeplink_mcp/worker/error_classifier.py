@@ -11,6 +11,8 @@ from enum import Enum
 import httpx
 import waybackpy.exceptions as wb_exc
 
+from keeplink_mcp.worker.spn2_client import Spn2Error
+
 
 class ErrorCategory(str, Enum):
     """Classification of archive errors for retry strategy."""
@@ -49,6 +51,7 @@ def classify_error(
     Args:
         status_code: HTTP status code from the SPN2 API response, if available.
         exception: The exception raised during the SPN2 API call, if available.
+            A Spn2Error is classified by its own ``retryable`` attribute.
 
     Returns:
         ErrorCategory.RETRYABLE for transient failures (429, 5xx, network errors).
@@ -68,6 +71,11 @@ def classify_error(
             return ErrorCategory.NON_RETRYABLE
         # Unknown HTTP errors → fail-fast to avoid masking unexpected states.
         return ErrorCategory.NON_RETRYABLE
+
+    # Spn2Error carries its own retryable flag (derived from status_ext), which a
+    # type-only tuple cannot express, so it is checked before the type tuple.
+    if isinstance(exception, Spn2Error):
+        return ErrorCategory.RETRYABLE if exception.retryable else ErrorCategory.NON_RETRYABLE
 
     # Fall through to exception-based classification.
     if isinstance(exception, _RETRYABLE_EXCEPTION_TYPES):
