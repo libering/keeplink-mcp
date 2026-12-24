@@ -45,7 +45,7 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 def _load_check_version() -> ModuleType:
     """Load scripts/check_version.py as a module (scripts 尚未註冊為 package).
 
-    沿用 test_capability_a_structure.py / test_property4_handoverbook.py 的載入模式：
+    沿用 test_capability_a_structure.py 的載入模式：
     以 importlib 依檔案路徑載入，並「先註冊 sys.modules 再 exec」——check_version.py
     用 `from __future__ import annotations`（字串型別註記），dataclass 處理時需經
     `cls.__module__` 於 sys.modules 反查模組命名空間來解析註記，未註冊會 AttributeError。

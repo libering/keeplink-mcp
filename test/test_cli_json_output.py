@@ -103,12 +103,11 @@ def test_json_mode_consistent_repo() -> None:
         f"權威版本應為 1.2.1：{payload['authoritative']}"
     )
 
-    # Req 2.4：sources 為同序物件陣列，含三個 Manual 來源。
+    # Req 2.4：sources 為同序物件陣列，含兩個 Manual 來源。
     source_names = [s["name"] for s in payload["sources"]]
     assert source_names == [
         "src/keeplink_mcp/__init__.py",
         "README.md",
-        "docs/handoverbook.md",
     ], f"sources 名稱/順序不符：{source_names}"
     for src in payload["sources"]:
         assert set(src.keys()) == {"name", "version"}, f"source 元素鍵不符：{src}"

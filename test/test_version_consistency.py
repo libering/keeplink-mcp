@@ -14,10 +14,9 @@ Migration map (design.md 待決點 3, 修正後 version-gate-minimal-env-fix):
                                  （version=__version__）改由 ``check_structure`` 驗證。
     get_init_version          -> merged into ``extract_init_version``.
     get_readme_version        -> merged into ``extract_readme_version``.
-    (new)                     -> ``extract_handoverbook_version`` coverage added.
     check_version_consistency -> the script's ``check_consistency``.
 
-修正後納管來源皆為 3 個 Manual（init / README / handoverbook）；Derived
+修正後納管來源皆為 2 個 Manual（init / README）；Derived
 執行值擷取已剃除，Derived 接線由 ``check_structure`` 驗證。Property 1 property
 test 直接驅動 SCRIPT 的 ``check_consistency``（不重複實作邏輯），>=100 迭代。
 
@@ -33,7 +32,6 @@ from scripts.check_version import (
     VersionSource,
     check_consistency,
     collect_sources,
-    extract_handoverbook_version,
     extract_init_version,
     extract_readme_version,
     is_semver,
@@ -52,7 +50,6 @@ class TestVersionConsistency:
         for name, version in (
             ("__init__.py", extract_init_version(REPO_ROOT)),
             ("README.md", extract_readme_version(REPO_ROOT)),
-            ("handoverbook.md", extract_handoverbook_version(REPO_ROOT)),
         ):
             assert is_semver(version), (
                 f"{name} version '{version}' is not valid semver (X.Y.Z)"
@@ -94,21 +91,6 @@ class TestVersionExamples:
             f"expected Target_Version '{_TARGET_VERSION}'"
         )
 
-    def test_handoverbook_current_marker_is_target(self) -> None:
-        """handoverbook Handoverbook_Current_Marker SHALL carry the Target_Version.
-
-        Uses the script's ``extract_handoverbook_version`` (only the top current
-        marker `版本：v1.2.1`, never a Historical_Version_Reference) so a stale
-        handoverbook version fails loudly (fail-fast).
-
-        Validates: Requirements 5.1, 5.2, 9.5
-        """
-        marker_version = extract_handoverbook_version(REPO_ROOT)
-        assert marker_version == _TARGET_VERSION, (
-            f"handoverbook current marker is '{marker_version}', "
-            f"expected Target_Version '{_TARGET_VERSION}'"
-        )
-
 
 # Strategy: semver strings (bounded components) so hypothesis exercises both the
 # consistent case (all sources equal) and the mismatch case against the SAME
@@ -117,7 +99,6 @@ _SEMVER_STRATEGY = st.from_regex(r"\d{1,3}\.\d{1,3}\.\d{1,3}", fullmatch=True)
 _SOURCE_NAMES = [
     "src/keeplink_mcp/__init__.py",
     "README.md",
-    "docs/handoverbook.md",
 ]
 
 
