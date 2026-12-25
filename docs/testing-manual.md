@@ -337,7 +337,8 @@ ruff check src/ test/ ; pytest test/ -v ; pip-audit
 | KEEPLINK_BASE_BACKOFF | 60.0 | 基礎退避秒數 |
 | KEEPLINK_WORKER_CONCURRENCY | 1 | 每輪處理任務數 |
 | KEEPLINK_POLL_INTERVAL | 5.0 | 輪詢間隔秒數 |
-| KEEPLINK_IA_ACCESS_KEY | — | IA S3 Access Key（選填） |
-| KEEPLINK_IA_SECRET_KEY | — | IA S3 Secret Key（選填） |
+| KEEPLINK_IA_ACCESS_KEY | — | IA S3 Access Key（選填）。兩把金鑰皆設定時，存檔請求帶 `Authorization: LOW` 標頭走 SPN2；只設一把則退回匿名並警告 |
+| KEEPLINK_IA_SECRET_KEY | — | IA S3 Secret Key（選填）。須與 Access Key 同時設定 |
+| KEEPLINK_SPN2_TIMEOUT | 120.0 | 驗證式存檔輪詢總時限（秒） |
 | KEEPLINK_LOG_LEVEL | INFO | 日誌等級 |
 | KEEPLINK_LOG_FILE | ./data/archiver.log | 日誌文件路徑 |

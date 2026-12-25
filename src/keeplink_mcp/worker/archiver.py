@@ -18,6 +18,7 @@ import waybackpy
 
 from keeplink_mcp.worker.error_classifier import ErrorCategory, classify_error
 from keeplink_mcp.worker.rate_limiter import RateLimitConfig, TokenBucketLimiter
+from keeplink_mcp.worker.spn2_client import save_with_keys
 
 if TYPE_CHECKING:
     from sqlalchemy.orm import sessionmaker
@@ -64,6 +65,27 @@ class BackgroundWorker:
             wait_timeout_sec=config.rate_limit_wait_timeout_sec,
         )
         self._limiter = TokenBucketLimiter(self._rate_limit_config)
+
+        # Decide once at init so the warning is logged a single time.
+        self._use_authenticated = self._resolve_auth_mode()
+
+    def _resolve_auth_mode(self) -> bool:
+        """Decide whether to use the authenticated SPN2 path.
+
+        Returns True only when both IA keys are non-empty. If exactly one is
+        missing, warn once (naming the missing env var only, never a key value)
+        and fall back to the anonymous path.
+        """
+        has_access = bool(self._config.ia_access_key)
+        has_secret = bool(self._config.ia_secret_key)
+        if has_access and has_secret:
+            return True
+        if has_access != has_secret:
+            missing = "KEEPLINK_IA_SECRET_KEY" if has_access else "KEEPLINK_IA_ACCESS_KEY"
+            self._logger.warning(
+                "IA key incomplete: %s is not set; using anonymous save", missing
+            )
+        return False
 
     async def start(self) -> None:
         """Start the polling loop. Runs until stop() sets _running to False."""
@@ -235,6 +257,17 @@ class BackgroundWorker:
         )
 
     async def _call_spn2(self, url: str) -> str:
+        """Save a URL via authenticated SPN2 when keys are set, else via waybackpy."""
+        if self._use_authenticated:
+            return await save_with_keys(
+                url,
+                self._config.ia_access_key,
+                self._config.ia_secret_key,
+                timeout_sec=self._config.spn2_timeout_sec,
+            )
+        return await self._call_waybackpy(url)
+
+    async def _call_waybackpy(self, url: str) -> str:
         """Call the Wayback Machine SPN2 API to save a URL.
 
         Runs the synchronous waybackpy call in a thread executor

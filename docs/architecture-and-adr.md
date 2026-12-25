@@ -35,6 +35,12 @@
 
 - **Security Invariants**: Loopback-only (`127.0.0.1`), SQLAlchemy ORM (no raw SQL), URL validation blocks `userinfo` / loopback / private IP literals / `>2048` chars (known limit: no DNS rebinding / non-standard `127.1` / CGNAT defense), IA keys live only in env + request headers (never logs/`error_message`/exceptions/return values), anonymous `web.archive.org` requests may encounter HTTP 429 on nginx edge.
 
+- **SPN2 field observations (2026-12-24, manual probes, not automated)**:
+  - Anonymous `POST https://web.archive.org/save` returns HTTP 401 (`You need to be logged in to use Save Page Now.`), so the 2022 SPN2 draft's "anonymous allowed" no longer holds. Anonymous legacy `GET /save/<url>` (the waybackpy path) was not rejected but produced no successful capture in 3 attempts (429, 523).
+  - Authenticated `POST /save` reaches the SPN2 app layer, and can answer HTTP 200 with `{"status":"error","status_ext":...}` at submit time (observed `error:too-many-daily-captures`). `spn2_client` parses `status: error` on both POST and status polling (requirement 4.10). A successful authenticated capture was observed end to end on 2026-12-25 from a non-VPN egress: task `success`, `retry_count` 0, `result_url` `https://web.archive.org/web/20261225113107/https://twpf.jp/mofujiro_mofum2`.
+  - Datacenter/VPN egress (`x-nid: Datacamp Limited`) got nginx-edge HTTP 429 with and without keys, so keys do not help there; residential/mobile egress reached the app layer. Causation is inferred, not confirmed by IA.
+  - The read-only Availability API (`archive.org/wayback/available`) answered normally from the same blocked egress; it only finds existing snapshots and cannot create one.
+
 ## 4. CI/CD & v2.0+ Feasibility Roadmap
 
 - **CI/CD (`ci.yml`, `publish.yml`)**: `scripts/check_version.py` gates `src/keeplink_mcp/__init__.py` against `README.md` (and `STRUCTURE_SPECS` for `pyproject.toml` + `api/app.py`). `pip-audit` runs on Python `3.13` only (`filelock>=4.2.1` requires `>=3.11`).
