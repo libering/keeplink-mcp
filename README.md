@@ -319,3 +319,7 @@ MIT. See [LICENSE](LICENSE).
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Glama Directory
+
+`keeplink-mcp` is listed on [Glama MCP Servers](https://glama.ai/mcp/servers/libering/keeplink-mcp), where you can browse the server's tool schemas, check its quality score, or test it online with MCP Inspector before installing.
