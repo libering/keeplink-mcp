@@ -37,7 +37,7 @@
 
 - **SPN2 field observations (2026-12-24, manual probes, not automated)**:
   - Anonymous `POST https://web.archive.org/save` returns HTTP 401 (`You need to be logged in to use Save Page Now.`), so the 2022 SPN2 draft's "anonymous allowed" no longer holds. Anonymous legacy `GET /save/<url>` (the waybackpy path) was not rejected but produced no successful capture in 3 attempts (429, 523).
-  - Authenticated `POST /save` reaches the SPN2 app layer, and can answer HTTP 200 with `{"status":"error","status_ext":...}` at submit time (observed `error:too-many-daily-captures`). `spn2_client` parses `status: error` on both POST and status polling (requirement 4.10). A successful authenticated capture has not yet been observed end to end.
+  - Authenticated `POST /save` reaches the SPN2 app layer, and can answer HTTP 200 with `{"status":"error","status_ext":...}` at submit time (observed `error:too-many-daily-captures`). `spn2_client` parses `status: error` on both POST and status polling (requirement 4.10). A successful authenticated capture was observed end to end on 2026-12-25 from a non-VPN egress: task `success`, `retry_count` 0, `result_url` `https://web.archive.org/web/20261225113107/https://twpf.jp/mofujiro_mofum2`.
   - Datacenter/VPN egress (`x-nid: Datacamp Limited`) got nginx-edge HTTP 429 with and without keys, so keys do not help there; residential/mobile egress reached the app layer. Causation is inferred, not confirmed by IA.
   - The read-only Availability API (`archive.org/wayback/available`) answered normally from the same blocked egress; it only finds existing snapshots and cannot create one.
 
