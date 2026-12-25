@@ -1,5 +1,7 @@
 # KeepLink-MCP
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-libering-keeplink-mcp-2ffb62c3/badge.svg)](https://www.tensorblock.co/mcp/servers/github-libering-keeplink-mcp-2ffb62c3)
+
 A local daemon that lets AI agents archive web pages to the Wayback Machine in the background, so they don't block on Internet Archive's slow/rate-limited API.
 
 Works with any MCP-compatible client (Kiro, Cursor, Claude Desktop, etc).
