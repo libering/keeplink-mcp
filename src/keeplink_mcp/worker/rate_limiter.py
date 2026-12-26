@@ -36,9 +36,10 @@ class TokenBucketLimiter:
     """Async token bucket that controls outbound SPN2 call rate.
 
     The bucket starts full with max_tokens tokens. Each acquire() consumes
-    one token. Tokens are replenished at a rate of 1 token per interval_sec.
+    one token. Tokens are earned continuously at max_tokens per interval_sec
+    (default 7 per 60 s, ADR-006).
 
-    When the bucket is empty, callers wait until a token becomes available
+    When the bucket is empty, callers sleep until the next token is earned
     or the specified timeout elapses.
 
     Usage:
@@ -51,7 +52,8 @@ class TokenBucketLimiter:
 
     Concurrency Safety:
         Uses asyncio.Lock to protect token state across concurrent callers.
-        Uses asyncio.Event to notify waiting callers when tokens are replenished.
+        Waiters compute their own sleep from the refill rate and re-check
+        under the lock, so they do not depend on another caller to wake them.
 
     Validated by Property 1: Token bucket enforces rate ceiling
     """
@@ -66,8 +68,6 @@ class TokenBucketLimiter:
         self._config = config
         self._tokens: float = float(config.max_tokens)
         self._lock = asyncio.Lock()
-        self._token_available = asyncio.Event()
-        self._token_available.set()  # Initially tokens are available
         self._last_refill_time: float = time.monotonic()
 
     @property
@@ -88,9 +88,9 @@ class TokenBucketLimiter:
 
         When tokens are available, consumes one token and returns True immediately.
 
-        When no tokens are available, waits until either:
-        - A token is replenished (returns True)
-        - The timeout elapses (returns False)
+        When no tokens are available, sleeps until the next token is earned and
+        retries, until either a token is acquired (returns True) or the timeout
+        elapses (returns False).
 
         Args:
             timeout: Maximum time to wait for a token. If None, uses the
@@ -106,40 +106,44 @@ class TokenBucketLimiter:
             return True
 
         effective_timeout = timeout if timeout is not None else self._config.wait_timeout_sec
+        deadline = time.monotonic() + effective_timeout
 
-        async with self._lock:
-            self._refill_tokens()
-
-            if self._tokens >= 1.0:
-                self._tokens -= 1.0
-                if self._tokens < 1.0:
-                    self._token_available.clear()
-                return True
-
-        # No tokens available, wait for replenishment
-        try:
-            await asyncio.wait_for(self._wait_for_token(), timeout=effective_timeout)
+        while True:
             async with self._lock:
+                self._refill_tokens()
                 if self._tokens >= 1.0:
                     self._tokens -= 1.0
-                    if self._tokens < 1.0:
-                        self._token_available.clear()
                     return True
-            # Token was consumed by another waiter, try again
-            return await self.acquire(timeout=0)  # Non-blocking retry
-        except asyncio.TimeoutError:
-            return False
+                wait_sec = self.seconds_until_next_token()
 
-    async def _wait_for_token(self) -> None:
-        """Wait until a token becomes available or the event is set."""
-        await self._token_available.wait()
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                return False
+            # Sleep on our own clock instead of waiting for another caller to
+            # wake us: with a single worker there is no other caller, which is
+            # why the previous event-based wait always ran out its timeout.
+            await asyncio.sleep(min(wait_sec, remaining))
+
+    def seconds_until_next_token(self) -> float:
+        """Return how long until one whole token is available (0 if one already is).
+
+        Uses the current token level without mutating state; callers that need
+        an exact figure should hold the lock and refill first.
+        """
+        missing = max(0.0, 1.0 - self._tokens)
+        return missing / self._refill_rate_per_sec
+
+    @property
+    def _refill_rate_per_sec(self) -> float:
+        """Tokens earned per second: max_tokens per interval_sec (ADR-006)."""
+        return self._config.max_tokens / self._config.interval_sec
 
     def _refill_tokens(self) -> None:
         """Refill tokens based on elapsed time since last refill.
 
         This method must be called while holding self._lock.
-        Tokens are replenished at a rate of 1 token per interval_sec,
-        up to max_tokens capacity.
+        The bucket earns max_tokens per interval_sec (e.g. 7 per 60 s), earned
+        continuously, and never exceeds max_tokens.
         """
         now = time.monotonic()
         elapsed = now - self._last_refill_time
@@ -147,13 +151,6 @@ class TokenBucketLimiter:
         if elapsed <= 0:
             return
 
-        # Calculate how many tokens to add based on elapsed time
-        tokens_to_add = elapsed / self._config.interval_sec
-        new_tokens = min(self._config.max_tokens, self._tokens + tokens_to_add)
-
-        if new_tokens >= 1.0 and self._tokens < 1.0:
-            # Transition from empty to having tokens - notify waiters
-            self._token_available.set()
-
-        self._tokens = new_tokens
+        tokens_to_add = elapsed * self._refill_rate_per_sec
+        self._tokens = min(float(self._config.max_tokens), self._tokens + tokens_to_add)
         self._last_refill_time = now

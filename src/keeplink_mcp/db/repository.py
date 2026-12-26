@@ -213,6 +213,33 @@ class TaskRepository:
         await self._session.execute(stmt)
         await self._session.commit()
 
+    async def defer_task(
+        self, task_id: str, reason: str, next_retry_at: datetime
+    ) -> None:
+        """Return a task to pending without consuming its retry budget.
+
+        Used for local throttling (the worker's own rate limiter), which is not
+        a failure of the task: retry_count is left unchanged so local waits can
+        never push a task into permanent failure.
+
+        Args:
+            task_id: The task to defer.
+            reason: Short explanation stored in error_message.
+            next_retry_at: Earliest time the worker may pick the task up again.
+        """
+        stmt = (
+            update(ArchiveTask)
+            .where(ArchiveTask.task_id == task_id)
+            .values(
+                status=TaskStatus.PENDING,
+                error_message=reason,
+                next_retry_at=next_retry_at,
+                updated_at=datetime.now(timezone.utc),
+            )
+        )
+        await self._session.execute(stmt)
+        await self._session.commit()
+
     async def recover_processing_tasks(self) -> int:
         """Bulk transition all processing tasks to pending.
 

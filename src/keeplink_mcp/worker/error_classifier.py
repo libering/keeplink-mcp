@@ -27,6 +27,13 @@ _RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({429, 500, 502, 503, 504})
 # HTTP status codes that indicate permanent auth/permission failures — no point retrying.
 _NON_RETRYABLE_STATUS_CODES: frozenset[int] = frozenset({401, 403})
 
+# waybackpy errors that are permanent even though they subclass WaybackError
+# (which is otherwise treated as transient). Checked before the retryable tuple.
+_NON_RETRYABLE_EXCEPTION_TYPES: tuple[type[Exception], ...] = (
+    wb_exc.BlockedSiteError,
+    wb_exc.NoCDXRecordFound,
+)
+
 # Exception types representing network-level transient failures.
 _RETRYABLE_EXCEPTION_TYPES: tuple[type[Exception], ...] = (
     httpx.TimeoutException,
@@ -78,6 +85,8 @@ def classify_error(
         return ErrorCategory.RETRYABLE if exception.retryable else ErrorCategory.NON_RETRYABLE
 
     # Fall through to exception-based classification.
+    if isinstance(exception, _NON_RETRYABLE_EXCEPTION_TYPES):
+        return ErrorCategory.NON_RETRYABLE
     if isinstance(exception, _RETRYABLE_EXCEPTION_TYPES):
         return ErrorCategory.RETRYABLE
 
