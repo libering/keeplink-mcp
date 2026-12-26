@@ -233,18 +233,20 @@ class BackgroundWorker:
     async def _handle_rate_limited(self, task: ArchiveTask) -> None:
         """Handle a task that was rate-limited and timed out.
 
-        Resets the task to pending status so it can be retried in the next poll cycle.
-        (Requirement 1.3: timeout → pending with retry scheduling)
+        Resets the task to pending without incrementing retry_count, scheduled
+        for when the next token is earned (Requirement 1.3: timeout -> pending).
         """
         from keeplink_mcp.db.repository import TaskRepository
 
+        # Local throttling is not a task failure, so defer without consuming
+        # retry_count, and come back when the next token will have been earned.
+        next_at = datetime.now(timezone.utc) + timedelta(
+            seconds=self._limiter.seconds_until_next_token()
+        )
         async with self._session_factory() as session:
             repo = TaskRepository(session)
-            # Reset to pending so the task will be picked up again
-            await repo.schedule_retry(
-                task.task_id,
-                "Rate limit wait timeout exceeded",
-                datetime.now(timezone.utc),  # Immediate retry
+            await repo.defer_task(
+                task.task_id, "Rate limit wait timeout exceeded", next_at
             )
 
         self._logger.info(
