@@ -72,17 +72,17 @@ class TestVersionConsistency:
         assert result.ok, f"Version inconsistency detected:\n{render_report(result)}"
 
 
-# Target_Version carried over from keeplink-v1x-improvements (versions aligned to
-# 1.2.1). Authoritative source is keeplink_mcp.__version__; these example/golden
-# tests pin the concrete literal so a drift away from 1.2.1 fails loudly.
-_TARGET_VERSION = "1.2.1"
+# Target_Version is the current release (bumped to 1.3.0; update on every
+# version bump). Authoritative source is keeplink_mcp.__version__; these example/golden
+# tests pin the concrete literal so a drift away from 1.3.0 fails loudly.
+_TARGET_VERSION = "1.3.0"
 
 
 class TestVersionExamples:
-    """Example (golden) tests pinning the concrete Target_Version '1.2.1'."""
+    """Example (golden) tests pinning the concrete Target_Version '1.3.0'."""
 
     def test_init_version_is_target(self) -> None:
-        """__version__ SHALL be the concrete Target_Version '1.2.1'.
+        """__version__ SHALL be the concrete Target_Version '1.3.0'.
 
         Validates: Requirement 1.1
         """
