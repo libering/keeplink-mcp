@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "2.2 撰寫契約生成器與 Property 1 測試": {
+      "status": "passed",
+      "lastRunTimestamp": 1798353313812
+    }
+  },
   "executionHistory": {
     "1.1 建立 `scripts/overnight/__init__.py` 與 `scripts/overnight/model.py`": [
       {
@@ -40,6 +45,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142269
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798349974715
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798351964464
       }
     ],
     "2.2 撰寫契約生成器與 Property 1 測試": [
@@ -47,6 +62,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142343
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353242526
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353339119
       }
     ],
     "2.3 撰寫 Property 12 測試": [
@@ -54,6 +79,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142413
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353725610
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798354044769
       }
     ],
     "2.4 撰寫 Property 2 測試": [
@@ -61,6 +96,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142475
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353356351
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353462565
       }
     ],
     "2.5 撰寫參數化範例測試": [
@@ -68,6 +113,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142542
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353470463
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353710087
       }
     ],
     "2.6 建立 `docs/overnight-contract-template.md` 並測試範本可用": [
@@ -75,6 +130,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142605
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353250767
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353339365
       }
     ],
     "3.1 實作 `scripts/overnight/verdict.py`": [
@@ -82,6 +147,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142664
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798351991856
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353221601
       }
     ],
     "3.2 撰寫 Property 3 測試": [
@@ -117,6 +192,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349142992
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798351999569
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353222378
       }
     ],
     "4.2 撰寫 Property 4 測試": [
@@ -131,6 +216,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349143168
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798352007213
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353222816
       }
     ],
     "4.4 實作 `classify`、`resolve_argv`、`signature_for`": [
@@ -159,6 +254,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349143449
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798352015537
+      },
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798353223100
       }
     ],
     "5.2 實作 `scripts/overnight/gitops.py`": [
@@ -327,6 +432,13 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349310074
+      }
+    ],
+    "2. 契約解析與驗證(contract 模組)": [
+      {
+        "executionId": "a6871e65-d6e2-482d-a0f1-0a8c54c02a00",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798354045572
       }
     ]
   }

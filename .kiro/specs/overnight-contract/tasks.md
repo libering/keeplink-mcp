@@ -18,31 +18,31 @@
     - State 寫入再讀回相等;重複寫入擲錯;`Exit` 數值固定為 0–4
     - _Requirements: 2.2, 2.4, 13.1_
 
-- [ ] 2. 契約解析與驗證(contract 模組)
-  - [~] 2.1 實作 `scripts/overnight/contract.py`
+- [x] 2. 契約解析與驗證(contract 模組)
+  - [x] 2.1 實作 `scripts/overnight/contract.py`
     - `parse_contract`、`validate_contract(parsed, *, allowed_root)`、`load_contract`
     - 驗證:五節與三欄位、slug `[a-z0-9-]+`、worktree 正規化後在 `allowed_root` 內、至少一個命令、Escape_Hatch 兩欄位、`dry_run_passed=false` 時時限 ≤ 1 小時、Permissions 含全部禁止項目、Protected_Paths 含契約檔
     - 命令以 `shlex.split` 切成 argv
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 6.3, 10.1, 10.2, 10.3_
-  - [~] 2.2 撰寫契約生成器與 Property 1 測試
+  - [x] 2.2 撰寫契約生成器與 Property 1 測試
     - 在 `test/test_overnight_contract.py` 建立「有效契約」Hypothesis 生成器與 `render_contract`
     - **Property 1: 契約往返一致**
     - **Validates: Requirements 1.1, 1.7**
-  - [~] 2.3 撰寫 Property 12 測試
+  - [x] 2.3 撰寫 Property 12 測試
     - **Property 12: 移除任一必要元素必被點名**
     - **Validates: Requirements 1.1, 1.2, 1.3, 1.4**
-  - [~] 2.4 撰寫 Property 2 測試
+  - [x] 2.4 撰寫 Property 2 測試
     - **Property 2: worktree 路徑必須在允許根目錄內**(含 `..`、混合分隔符、符號連結以暫存目錄模擬)
     - **Validates: Requirements 1.5**
-  - [~] 2.5 撰寫參數化範例測試
+  - [x] 2.5 撰寫參數化範例測試
     - slug 字元、試跑時限上限、Permissions 用詞三組表格
     - _Requirements: 1.6, 6.3, 10.2, 10.3_
-  - [~] 2.6 建立 `docs/overnight-contract-template.md` 並測試範本可用
+  - [x] 2.6 建立 `docs/overnight-contract-template.md` 並測試範本可用
     - 預填 pytest、ruff、`check_version`、`verify_local` 四項與預設 Protected_Paths;填入 slug 與 worktree 後通過 `validate_contract`
     - _Requirements: 1.7_
 
 - [ ] 3. 純函式判定(verdict 模組)
-  - [~] 3.1 實作 `scripts/overnight/verdict.py`
+  - [x] 3.1 實作 `scripts/overnight/verdict.py`
     - `check_test_count`、`check_contract_hash`、`is_deadline_exceeded`、`decide_exit`、`failure_set`、`consecutive_same_problem`
     - 不做任何 I/O
     - _Requirements: 5.4, 5.5, 8.2, 8.3, 8.4, 9.2, 13.1, 13.2_
@@ -60,13 +60,13 @@
     - **Validates: Requirements 9.2**
 
 - [ ] 4. 命令執行與失敗簽章(checks 模組)
-  - [~] 4.1 實作環境淨化與遮罩
+  - [x] 4.1 實作環境淨化與遮罩
     - `sanitize_env`(移除 `KEEPLINK_*`)、`mask_secrets`(先精確替換被移除的值,再套通用樣式)
     - _Requirements: 3.7, 7.6_
   - [~] 4.2 撰寫 Property 4 測試
     - **Property 4: 環境淨化與遮罩**
     - **Validates: Requirements 3.7, 7.6**
-  - [~] 4.3 擷取真實樣本到 `test/fixtures/overnight/`
+  - [x] 4.3 擷取真實樣本到 `test/fixtures/overnight/`
     - 由實際指令產生:含一個刻意失敗測試的 `pytest --junitxml`、`ruff --output-format=json`、`pytest --collect-only -q` 輸出
     - 樣本內不得含本機路徑以外的敏感資訊;提交前掃描憑證樣式
     - _Requirements: 8.1_
@@ -83,7 +83,7 @@
     - _Requirements: 3.1, 3.8_
 
 - [ ] 5. git 介面(gitops 模組)
-  - [~] 5.1 建立測試用暫存 git repo 輔助
+  - [x] 5.1 建立測試用暫存 git repo 輔助
     - `test/overnight_repo.py`:建立含最小 `src/keeplink_mcp/__init__.py` 與數個小測試的暫存 repo,固定測試用 git 身分(以 `git -c` 帶入,不改任何設定)
     - _Requirements: 2.1_
   - [~] 5.2 實作 `scripts/overnight/gitops.py`
