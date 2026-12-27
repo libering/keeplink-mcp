@@ -44,20 +44,25 @@ _FILES = {
 }
 
 
-def _git_env() -> dict[str, str]:
+def _git_env(extra: dict[str, str] | None = None) -> dict[str, str]:
     env = dict(os.environ)
     env["GIT_CONFIG_GLOBAL"] = os.devnull
     env["GIT_CONFIG_NOSYSTEM"] = "1"
+    if extra:
+        env.update(extra)
     return env
 
 
-def git(repo: Path, *args: str) -> str:
-    """Run git in ``repo`` (no shell); return stdout, raise on non-zero."""
+def git(repo: Path, *args: str, env: dict[str, str] | None = None) -> str:
+    """Run git in ``repo`` (no shell); return stdout, raise on non-zero.
+
+    ``env`` optionally adds/overrides environment variables (e.g. dates).
+    """
     cmd = ["git", *_IDENTITY_ARGS, *args]
     proc = subprocess.run(
         cmd,
         cwd=str(repo),
-        env=_git_env(),
+        env=_git_env(env),
         capture_output=True,
         check=False,
     )

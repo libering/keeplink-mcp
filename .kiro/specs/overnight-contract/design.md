@@ -14,6 +14,7 @@
 
 - Protected_Paths 預設新增 `scripts/overnight/`(閘門被拆成套件,見下)。已更新 requirements Glossary。
 - State_File 新增 `base_branch`,用於 `--audit` 檢查基底分支是否被動過。已更新 requirements Glossary。
+- State_File 新增 `tags_at_init`:輕量 tag 沒有自己的建立時間(已用真實 git 驗證),只靠建立日期會漏掉夜裡在舊 commit 上建立的輕量 tag,所以 `--init` 記錄當時的 tag 清單,`--audit` 比對差異。已更新 requirements。
 - 為了判定 Failure_Signature,閘門會對 `pytest` 命令附加 `--junitxml=<path>`,對 `ruff` 命令附加 `--output-format=json`。契約作者不需要自己寫這些旗標。
 
 ## Architecture
@@ -102,6 +103,7 @@ class State:
     started_at: datetime        # UTC, tz-aware
     contract_sha256: str
     baseline_test_count: int
+    tags_at_init: tuple[str, ...] = ()   # init 時所有 tag(已排序);--audit 以快照比對新 tag
 
 @dataclass(frozen=True)
 class CheckResult:
@@ -208,7 +210,8 @@ def changed_paths(worktree: Path, base_sha: str, paths: tuple[str, ...]) -> list
     """合併 `git diff --name-status --find-renames <base>` 與 `git status --porcelain`
     (含未追蹤),只回傳落在 paths 內的項目。"""
 def branch_tip(repo: Path, branch: str) -> str: ...
-def tags_created_since(repo: Path, since: datetime) -> list[str]: ...
+def list_tags(repo: Path) -> list[str]: ...   # 已排序;供 init 快照與 audit 比對
+def tags_created_since(repo: Path, since: datetime) -> list[str]: ...   # 只對帶註解 tag 可靠(輕量 tag 的 creatordate 是 commit 日期)
 def reflog_entries_since(repo: Path, ref: str, since: datetime) -> list[str]:
     """只回傳動作為 commit / merge / rebase / reset / cherry-pick / push 的項目。"""
 def remote_tracking_exists(repo: Path, branch: str) -> bool: ...
@@ -304,7 +307,7 @@ def validate_log(path: Path, *, evidence_root: Path) -> LogReport:
 
 ### audit.py(2/2):`--audit` 流程
 
-唯讀。檢查項目:契約雜湊、Protected_Paths、測試數、`overnight/<slug>` 分支尖端等於 `base_sha`、`base_branch` 尖端未被動過、`base_sha` 之後建立的 tag、相關 reflog、`origin/overnight/<slug>` 遠端追蹤分支是否存在、worktree 內晚於 `started_at + 時限` 的檔案(排除 `.git`、`__pycache__`、`.pytest_cache`、`.verify-evidence`)、決策日誌驗證。
+唯讀。檢查項目:契約雜湊、Protected_Paths、測試數、`overnight/<slug>` 分支尖端等於 `base_sha`、`base_branch` 尖端未被動過、新 tag(與 `tags_at_init` 比對;另以 `tags_created_since` 輔助偵測帶註解 tag)、相關 reflog、`origin/overnight/<slug>` 遠端追蹤分支是否存在、worktree 內晚於 `started_at + 時限` 的檔案(排除 `.git`、`__pycache__`、`.pytest_cache`、`.verify-evidence`)、決策日誌驗證。
 
 最終狀態判定順序:違規 > 逾時 > 卡死 > 完成 > 未結束。「卡死」與「完成」由 Stuck_Report、Final_Report 檔案存在與否決定;兩者皆無則「未結束」。
 
@@ -316,7 +319,7 @@ def validate_log(path: Path, *, evidence_root: Path) -> LogReport:
 1. load_contract + validate → 失敗: Exit.FAILED
 2. 若 State_File 已存在 → 拒絕 (R2.4)
 3. is_dirty(repo) 且未帶 --allow-dirty → 拒絕並說明 (R2.3)
-4. base_sha = head_sha;base_branch = current_branch
+4. base_sha = head_sha;base_branch = current_branch;tags_at_init = list_tags
 5. add_worktree(path, "overnight/<slug>", base_sha)
 6. 在新 worktree 以 PYTHONPATH=<worktree>/src 跑 count_tests → baseline
 7. write_state(exclusive create)
@@ -335,7 +338,8 @@ def validate_log(path: Path, *, evidence_root: Path) -> LogReport:
   "base_branch": "main",
   "started_at": "2026-12-27T14:00:00+00:00",
   "contract_sha256": "9f2c...",
-  "baseline_test_count": 447
+  "baseline_test_count": 447,
+  "tags_at_init": ["v1.3.0"]
 }
 ```
 

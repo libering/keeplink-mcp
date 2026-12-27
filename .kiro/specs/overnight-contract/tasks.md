@@ -82,15 +82,15 @@
     - 範例測試:shell 特殊字元被當字面值;逾時被判失敗
     - _Requirements: 3.1, 3.8_
 
-- [ ] 5. git 介面(gitops 模組)
+- [x] 5. git 介面(gitops 模組)
   - [x] 5.1 建立測試用暫存 git repo 輔助
     - `test/overnight_repo.py`:建立含最小 `src/keeplink_mcp/__init__.py` 與數個小測試的暫存 repo,固定測試用 git 身分(以 `git -c` 帶入,不改任何設定)
     - _Requirements: 2.1_
-  - [~] 5.2 實作 `scripts/overnight/gitops.py`
+  - [x] 5.2 實作 `scripts/overnight/gitops.py`
     - `head_sha`、`current_branch`、`is_dirty`、`add_worktree`、`changed_paths`(合併 diff 與含未追蹤的 status)、`branch_tip`、`tags_created_since`、`reflog_entries_since`、`remote_tracking_exists`
     - 所有呼叫用參數陣列、明確 `cwd`、UTF-8 解碼;失敗擲 `GitError`
     - _Requirements: 2.1, 2.3, 5.1, 6.4_
-  - [~] 5.3 撰寫 `test/test_overnight_gitops.py`
+  - [x] 5.3 撰寫 `test/test_overnight_gitops.py`
     - 在暫存 repo 上逐項驗證:dirty 偵測、worktree 建立、修改/刪除/重新命名/未追蹤檔案都被 `changed_paths` 抓到、新 tag 與 reflog 項目被偵測
     - _Requirements: 2.3, 5.1, 6.4_
 
@@ -111,7 +111,8 @@
 
 - [ ] 8. `--init` 流程(flows 模組)
   - [~] 8.1 實作 `scripts/overnight/flows.py` 的 `run_init`
-    - 驗證契約 → 檢查 State 不存在 → 檢查 dirty(`--allow-dirty` 例外)→ 建 worktree 與分支 → 在 worktree 以 `PYTHONPATH` 收集基準測試數 → 寫 State
+    - 驗證契約 → 檢查 State 不存在 → 檢查 dirty(`--allow-dirty` 例外)→ 建 worktree 與分支 → 在 worktree 以 `PYTHONPATH` 收集基準測試數 → 以 `gitops.list_tags` 記錄 `tags_at_init` → 寫 State
+    - 同時在 `scripts/overnight/model.py` 的 `State` 加入 `tags_at_init: tuple[str, ...] = ()`(讀寫須向下相容舊 state.json,即缺欄位時視為空),並在 `test/test_overnight_model.py` 補對應測試
     - 步驟 5 之後失敗時印出「worktree 已建立但初始化未完成」並保留現場,不自動回滾
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
   - [~] 8.2 撰寫 `--init` 整合測試
@@ -134,7 +135,7 @@
     - **Property 10: 決策日誌驗證**
     - **Validates: Requirements 7.1, 7.4, 7.5, 7.6**
   - [~] 10.3 實作 `run_audit`
-    - 契約雜湊、受保護路徑、測試數、分支尖端、`base_branch` 尖端、新 tag、reflog、遠端追蹤分支、逾時後修改的檔案(排除 `.git`、`__pycache__`、`.pytest_cache`、`.verify-evidence`)、決策日誌;摘要含最終狀態、Gate_Report 數量、日誌列數、無效證據列數、Violation 清單
+    - 契約雜湊、受保護路徑、測試數、分支尖端、`base_branch` 尖端、新 tag(與 `tags_at_init` 比對,另輔以 `tags_created_since`)、reflog、遠端追蹤分支、逾時後修改的檔案(排除 `.git`、`__pycache__`、`.pytest_cache`、`.verify-evidence`)、決策日誌;摘要含最終狀態、Gate_Report 數量、日誌列數、無效證據列數、Violation 清單
     - 全程唯讀;無 Final/Stuck Report 時狀態為未結束
     - _Requirements: 5.1, 5.3, 5.5, 6.4, 6.5, 9.4, 12.1, 12.2, 12.4_
   - [~] 10.4 撰寫 `--audit` 整合測試

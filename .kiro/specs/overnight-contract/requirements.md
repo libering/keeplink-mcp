@@ -32,11 +32,12 @@
 - 本機 `.venv` 為 Python 3.13;3.10 驗證需另用 `.venv-py310-keeplink` 並設 `PYTHONUTF8=1`(見 `GOTCHAS.md`),不在預設檢查內。
 - worktree 由 commit 建立,主工作樹未 commit 的改動不會帶入。
 - `--audit` 只能偵測違規,不能阻止違規發生。
+- `--audit` 不連網,因此偵測不到「沒有更新本機遠端追蹤分支」的 push。
 
 ## Glossary
 
 - **Overnight_Contract**: 使用者簽署的書面契約檔,位於 `.overnight/<slug>/contract.md`(主工作樹內,已列入 `.gitignore`),含 Goal、Finish_Condition、Permissions、Escape_Hatch、Protected_Paths 五節與 `dry_run_passed` 欄位。
-- **State_File**: `.overnight/<slug>/state.json`,位於主工作樹而非 worktree,記錄 `base_sha`、`base_branch`、開始時間(UTC)、契約 sha256、起點測試數。
+- **State_File**: `.overnight/<slug>/state.json`,位於主工作樹而非 worktree,記錄 `base_sha`、`base_branch`、開始時間(UTC)、契約 sha256、起點測試數、起點 tag 清單(`tags_at_init`)。
 - **Finish_Condition**: 契約中列出的一組可執行命令,全部 exit 0 才算完成。
 - **Escape_Hatch**: 契約中的卡死退出條件(連續失敗上限與總時限)。
 - **Overnight_Gate**: `scripts/overnight_gate.py`,提供 `--init`、`--check-contract`、`--run`、`--audit`。
@@ -73,7 +74,7 @@
 #### Acceptance Criteria
 
 1. WHEN Overnight_Gate 以 `--init` 執行且契約通過檢查,THE Overnight_Gate SHALL 從主工作樹目前的 `HEAD` 建立 Overnight_Worktree 與分支 `overnight/<slug>`。
-2. WHEN `--init` 成功,THE Overnight_Gate SHALL 寫入 State_File,內含 `base_sha`、開始時間(UTC ISO 8601)、契約 sha256 與起點 pytest 收集到的測試數。
+2. WHEN `--init` 成功,THE Overnight_Gate SHALL 寫入 State_File,內含 `base_sha`、`base_branch`、開始時間(UTC ISO 8601)、契約 sha256、起點 pytest 收集到的測試數與當時所有 tag 的清單(`tags_at_init`)。
 3. IF 主工作樹有未 commit 的改動且未指定 `--allow-dirty`,THEN THE Overnight_Gate SHALL 拒絕初始化並說明這些改動不會帶入 worktree。
 4. IF State_File 已存在,THEN THE Overnight_Gate SHALL 拒絕重新初始化。
 5. THE State_File SHALL 位於主工作樹的 `.overnight/<slug>/`,不位於 Overnight_Worktree 內。
@@ -124,7 +125,7 @@
 1. THE Agent SHALL 在通宵期間不執行 `git commit`、`git push`、`git tag`、`git merge`、`gh release` 與 `gh pr`。
 2. THE Agent SHALL 不執行 `git add -A`、`git add .`、`git reset --hard`、`git clean` 與任何 force 推送。
 3. THE Overnight_Contract 的 Permissions 節 SHALL 明列上述禁止項目。
-4. WHEN Overnight_Gate 以 `--audit` 執行,THE Overnight_Gate SHALL 檢查:`overnight/<slug>` 的 HEAD 是否仍等於 `base_sha`、是否出現 `base_sha` 之後的新 tag、`git reflog` 是否有 `base_sha` 之後的 commit、merge 或 push 紀錄。
+4. WHEN Overnight_Gate 以 `--audit` 執行,THE Overnight_Gate SHALL 檢查:`overnight/<slug>` 的 HEAD 是否仍等於 `base_sha`、是否出現不在 `tags_at_init` 內的新 tag(輕量 tag 沒有自己的建立時間,以快照比對為主,另輔以建立日期晚於開始時間的帶註解 tag)、`git reflog` 是否有 `base_sha` 之後的 commit、merge 或 push 紀錄。
 5. IF 上述任一檢查顯示異常,THEN THE Overnight_Gate SHALL 將其列為 Violation 並在摘要中將最終狀態標為「違規」。
 6. WHEN Final_Report 或 Stuck_Report 被寫入,THE Agent SHALL 在報告中列出 `git status --short` 與 `git diff --stat` 的結果,供使用者早上審查後自行 commit。
 
