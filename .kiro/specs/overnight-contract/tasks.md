@@ -94,14 +94,14 @@
     - 在暫存 repo 上逐項驗證:dirty 偵測、worktree 建立、修改/刪除/重新命名/未追蹤檔案都被 `changed_paths` 抓到、新 tag 與 reflog 項目被偵測
     - _Requirements: 2.3, 5.1, 6.4_
 
-- [ ] 6. 需要 git 或行程的檢查(guards 模組)
-  - [~] 6.1 實作 `scripts/overnight/guards.py`
+- [x] 6. 需要 git 或行程的檢查(guards 模組)
+  - [x] 6.1 實作 `scripts/overnight/guards.py`
     - `check_protected`、`check_origin`(子行程確認 `keeplink_mcp.__file__` 在 worktree 內)、`count_tests`(`-p no:cacheprovider`、`PYTHONDONTWRITEBYTECODE=1`)
     - _Requirements: 4.1, 4.2, 4.3, 5.1, 5.3_
-  - [~] 6.2 撰寫 Property 5 測試
+  - [x] 6.2 撰寫 Property 5 測試
     - **Property 5: 受保護路徑偵測**
     - **Validates: Requirements 5.1, 5.2**
-  - [~] 6.3 撰寫 `check_origin` 與 `count_tests` 範例測試
+  - [x] 6.3 撰寫 `check_origin` 與 `count_tests` 範例測試
     - 來源在 worktree 內通過;缺失或在其他路徑則回錯誤;`count_tests` 對真實 collect-only 樣本與暫存 repo 都給出正確數字
     - _Requirements: 4.2, 4.3, 5.3_
 
