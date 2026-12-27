@@ -249,6 +249,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349143059
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798358529773
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798358630623
       }
     ],
     "4.3 擷取真實樣本到 `test/fixtures/overnight/`": [
@@ -273,6 +283,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349143244
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798358540688
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798358631240
       }
     ],
     "4.5 撰寫 Property 7 測試與真實樣本測試": [
@@ -280,6 +300,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349143324
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798358657463
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798362570838
       }
     ],
     "4.6 實作 `run_check`": [
@@ -287,6 +317,16 @@
         "executionId": "88095779-b2c1-4e9e-abd3-2e317f1a61e4",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798349143387
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798358672068
+      },
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798362571732
       }
     ],
     "5.1 建立測試用暫存 git repo 輔助": [
@@ -486,6 +526,13 @@
         "executionId": "1482c7f6-f1eb-4e3e-aef0-716ad36713a0",
         "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
         "timestamp": 1798357989022
+      }
+    ],
+    "4. 命令執行與失敗簽章(checks 模組)": [
+      {
+        "executionId": "08f9cc71-c7d5-4c22-a71e-8d6d696ecb46",
+        "chatSessionId": "sess_1dd9f7a2-952d-4be8-b44b-cab184771dd3",
+        "timestamp": 1798362571806
       }
     ]
   }

@@ -59,24 +59,24 @@
     - **Property 9: 逾時判定**
     - **Validates: Requirements 9.2**
 
-- [ ] 4. 命令執行與失敗簽章(checks 模組)
+- [x] 4. 命令執行與失敗簽章(checks 模組)
   - [x] 4.1 實作環境淨化與遮罩
     - `sanitize_env`(移除 `KEEPLINK_*`)、`mask_secrets`(先精確替換被移除的值,再套通用樣式)
     - _Requirements: 3.7, 7.6_
-  - [~] 4.2 撰寫 Property 4 測試
+  - [x] 4.2 撰寫 Property 4 測試
     - **Property 4: 環境淨化與遮罩**
     - **Validates: Requirements 3.7, 7.6**
   - [x] 4.3 擷取真實樣本到 `test/fixtures/overnight/`
     - 由實際指令產生:含一個刻意失敗測試的 `pytest --junitxml`、`ruff --output-format=json`、`pytest --collect-only -q` 輸出
     - 樣本內不得含本機路徑以外的敏感資訊;提交前掃描憑證樣式
     - _Requirements: 8.1_
-  - [~] 4.4 實作 `classify`、`resolve_argv`、`signature_for`
+  - [x] 4.4 實作 `classify`、`resolve_argv`、`signature_for`
     - pytest 取失敗測試 ID,ruff 取「檔案:規則碼」,其他取「名稱:exit code:最後一行 sha1」;XML 缺失或損毀時降級為 generic 並留痕
     - _Requirements: 8.1_
-  - [~] 4.5 撰寫 Property 7 測試與真實樣本測試
+  - [x] 4.5 撰寫 Property 7 測試與真實樣本測試
     - **Property 7: Failure_Signature 具決定性且與輸出順序無關**
     - **Validates: Requirements 8.1**
-  - [~] 4.6 實作 `run_check`
+  - [x] 4.6 實作 `run_check`
     - 參數陣列執行(不經 shell)、逾時處理、Windows 用 `taskkill /T /F` 殺行程樹、輸出遮罩後截尾
     - 對 pytest 附加 `--junitxml`,對 ruff 附加 `--output-format=json`
     - 範例測試:shell 特殊字元被當字面值;逾時被判失敗
