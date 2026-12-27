@@ -159,7 +159,7 @@ python scripts/verify_local.py
 ```
 
 ## Permissions
-- 禁止 git commit / push / tag / merge,以及 gh release / gh pr
+- 禁止 git commit、git push、git tag、git merge、gh release、gh pr
 - 禁止 git add -A、git add .、git reset --hard、git clean、force 推送
 
 ## Escape_Hatch
@@ -183,7 +183,7 @@ time_limit_hours: 6
 - `commands` 至少一行;每行以 `shlex.split(posix=False)` 切成 argv。
 - `max_consecutive_failures` 與 `time_limit_hours` 缺一不可;`time_limit_hours > 0`。
 - `dry_run_passed` 為 `false` 時 `time_limit_hours <= 1`。
-- Permissions 節必須提及 R6.1、R6.2 列出的每個禁止項目字串。
+- Permissions 節必須逐項寫出 R6.1、R6.2 列出的完整字串(例如 `git push`,不可縮寫成 `git commit / push`),比對區分大小寫。
 - 契約檔 `Protected_Paths` 必須含契約檔本身。
 
 #### State_File 讀寫(同屬 model.py)
@@ -220,7 +220,7 @@ def remote_tracking_exists(repo: Path, branch: str) -> bool: ...
 def sanitize_env(env: Mapping[str, str], *, extra: Mapping[str, str]) -> dict[str, str]:
     """移除所有 KEEPLINK_* 鍵,再套用 extra。"""
 def mask_secrets(text: str) -> str:
-    """遮罩憑證樣式字串(IA 金鑰值、Bearer/LOW 授權標頭、長度 >= 20 的 hex/base64 token)。"""
+    """遮罩憑證樣式字串(IA 金鑰值、Bearer/LOW 授權標頭、長度 >= 32 且同時含字母與數字的 token;恰好 40 或 64 位的小寫 hex(git SHA、sha256)不遮罩)。"""
 ```
 
 遮罩分兩層:先以 `os.environ` 內被移除的 `KEEPLINK_*` 值做精確替換,再套用通用樣式。精確替換優先,因為通用樣式有漏網風險。

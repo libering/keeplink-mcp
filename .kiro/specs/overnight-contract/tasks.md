@@ -41,21 +41,21 @@
     - 預填 pytest、ruff、`check_version`、`verify_local` 四項與預設 Protected_Paths;填入 slug 與 worktree 後通過 `validate_contract`
     - _Requirements: 1.7_
 
-- [ ] 3. 純函式判定(verdict 模組)
+- [x] 3. 純函式判定(verdict 模組)
   - [x] 3.1 實作 `scripts/overnight/verdict.py`
     - `check_test_count`、`check_contract_hash`、`is_deadline_exceeded`、`decide_exit`、`failure_set`、`consecutive_same_problem`
     - 不做任何 I/O
     - _Requirements: 5.4, 5.5, 8.2, 8.3, 8.4, 9.2, 13.1, 13.2_
-  - [~] 3.2 撰寫 Property 3 測試
+  - [x] 3.2 撰寫 Property 3 測試
     - **Property 3: 結束碼決定為優先順序純函式**
     - **Validates: Requirements 3.3, 3.4, 5.2, 13.1, 13.2**
-  - [~] 3.3 撰寫 Property 6 測試
+  - [x] 3.3 撰寫 Property 6 測試
     - **Property 6: 測試數與契約雜湊比較**
     - **Validates: Requirements 5.4, 5.5, 10.4**
-  - [~] 3.4 撰寫 Property 8 測試
+  - [x] 3.4 撰寫 Property 8 測試
     - **Property 8: 連續失敗計數**
     - **Validates: Requirements 8.2, 8.3, 8.4**
-  - [~] 3.5 撰寫 Property 9 測試
+  - [x] 3.5 撰寫 Property 9 測試
     - **Property 9: 逾時判定**
     - **Validates: Requirements 9.2**
 
