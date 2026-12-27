@@ -3,6 +3,7 @@
 - **Repo Navigation**: Read [docs/architecture-and-adr.md](./docs/architecture-and-adr.md) (ADR-001..008, env vars, v2.0+ roadmap), [GOTCHAS.md](./GOTCHAS.md), and [docs/version-gate-cli-contract.md](./docs/version-gate-cli-contract.md) before modifying architecture or release gates.
 - **Version Gate**: `python scripts/check_version.py --json` checks `__init__.py` (`__version__`) against `README.md` plus `pyproject.toml` / `api/app.py` structural wiring (no `handoverbook.md` dependency).
 
+- **Verify Loop**: `python scripts/verify_local.py` starts the real service, drives the API, writes evidence to `.verify-evidence/`; details in [docs/verify-keeplink.md](./docs/verify-keeplink.md). Attach its output before claiming done.
 <!-- CATEGORY_RULES_START:open_source -->
 # 🤖 AI 助手規則 (開源專案)
 
