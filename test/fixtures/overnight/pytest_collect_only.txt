@@ -1,0 +1,6 @@
+tests/test_sample.py::test_pass_one
+tests/test_sample.py::test_pass_two
+tests/test_sample.py::test_fail_deliberate
+tests/test_sample.py::test_error_in_fixture
+
+4 tests collected in 0.14s
