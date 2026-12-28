@@ -397,11 +397,12 @@ def test_count_tests_syntax_error_raises(pair):
         count_tests(wt, _env(wt / "src"))
 
 
-def test_count_tests_empty_test_dir_raises(pair):
+def test_count_tests_empty_test_dir_is_zero(pair):
+    # Deleting every test must read as 0 so check_test_count reports a violation
+    # (exit 4) instead of a guard error (exit 1).
     _, wt, _ = pair
     (wt / "test" / "test_sample.py").unlink()
-    with pytest.raises(GuardError):
-        count_tests(wt, _env(wt / "src"))
+    assert count_tests(wt, _env(wt / "src")) == 0
 
 
 def test_guards_leave_trees_unchanged(pair):

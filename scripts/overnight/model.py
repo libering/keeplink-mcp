@@ -47,6 +47,8 @@ class State:
     started_at: datetime  # UTC, tz-aware
     contract_sha256: str
     baseline_test_count: int
+    # Sorted tag snapshot at init; --audit diffs against it. Absent in old state.json.
+    tags_at_init: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,7 @@ def write_state(state_dir: Path, state: State) -> Path:
         "started_at": _to_utc_iso(state.started_at),
         "contract_sha256": state.contract_sha256,
         "baseline_test_count": state.baseline_test_count,
+        "tags_at_init": list(state.tags_at_init),
     }
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     try:
@@ -133,4 +136,5 @@ def read_state(state_dir: Path) -> State:
         started_at=_from_iso_utc(data["started_at"]),
         contract_sha256=data["contract_sha256"],
         baseline_test_count=int(data["baseline_test_count"]),
+        tags_at_init=tuple(data.get("tags_at_init", ())),
     )

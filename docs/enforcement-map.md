@@ -6,6 +6,9 @@
 | 重複錯誤 | 證據（commit） | 強制手段 | 證明能抓到真錯誤 |
 |---|---|---|---|
 | src 用了 Python 3.11+ API，但專案支援 3.10；本機 `.venv` 是 3.13，CI 才發現 | `4890279`（`asyncio.timeout`）、`b4d1e55`（3.10 相容修補） | `test/test_py310_compat.py`（AST 掃 `src/`） | 對 `4890279^` 的 `health.py` 執行偵測函式，回報 `line 160: asyncio.timeout` |
+| 夜間無人執行時 agent 改動閘門、刪測試或改契約（預防性；規格 `.kiro/specs/overnight-contract/`，尚無過去 commit） | 規格 Req 5 | `scripts/overnight_gate.py --run`（契約雜湊、受保護路徑、測試數，違規回 exit 4）；`--audit` 隔天唯讀複查 | `test/test_overnight_run.py`：改閘門、刪測試、改契約各回 4；`test/test_overnight_audit.py`：commit、新 tag、移動分支標為違規 |
+| 夜間重複同一失敗、超時仍繼續（預防性） | 規格 Req 8、9 | `--run` 連續相同失敗簽章回 2、逾時回 3 且不跑命令 | `test/test_overnight_run.py`：兩次相同失敗回 2、不同失敗不回 2、逾時回 3 |
+| 閘門套件引入第三方依賴或 3.11+ API、檔案過長（預防性） | 規格 Req 3.6 | `test/test_overnight_structure.py`（AST 掃 `scripts/overnight*`）；`test/test_py310_compat.py`（已含 `scripts/`） | 對應測試在違規輸入上失敗 |
 
 ## 已評估、尚未固化（只發生 1 次，或無法在本機測）
 

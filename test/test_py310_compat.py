@@ -9,7 +9,10 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-SRC = Path(__file__).resolve().parent.parent / "src"
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "src"
+SCRIPTS = ROOT / "scripts"
+SCANNED_ROOTS = (SRC, SCRIPTS)
 
 # 3.11+ names, keyed by module. "*" under a module means the whole module is 3.11+.
 NEW_IN_311_PLUS: dict[str, set[str]] = {
@@ -69,8 +72,11 @@ def test_detector_allows_py310_equivalents() -> None:
 
 def test_src_has_no_py311_only_apis() -> None:
     offenders = {}
-    for path in sorted(SRC.rglob("*.py")):
-        found = find_py311_usages(path.read_text(encoding="utf-8"))
-        if found:
-            offenders[str(path.relative_to(SRC))] = found
-    assert offenders == {}, f"3.11+ APIs in src/ (project supports 3.10): {offenders}"
+    for root in SCANNED_ROOTS:
+        for path in sorted(root.rglob("*.py")):
+            found = find_py311_usages(path.read_text(encoding="utf-8"))
+            if found:
+                offenders[str(path.relative_to(ROOT))] = found
+    assert offenders == {}, (
+        f"3.11+ APIs in src/ or scripts/ (project supports 3.10): {offenders}"
+    )

@@ -4,6 +4,7 @@
 - **Version Gate**: `python scripts/check_version.py --json` checks `__init__.py` (`__version__`) against `README.md` plus `pyproject.toml` / `api/app.py` structural wiring (no `handoverbook.md` dependency).
 
 - **Verify Loop**: `python scripts/verify_local.py` starts the real service, drives the API, writes evidence to `.verify-evidence/`; details in [docs/verify-keeplink.md](./docs/verify-keeplink.md). Attach its output before claiming done.
+- **Overnight Contract**: unattended agent runs go through `python scripts/overnight_gate.py`; steps and exit codes in [docs/overnight-contract.md](./docs/overnight-contract.md).
 <!-- CATEGORY_RULES_START:open_source -->
 # 🤖 AI 助手規則 (開源專案)
 

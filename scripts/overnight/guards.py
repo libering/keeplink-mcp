@@ -21,6 +21,9 @@ _TAIL_CHARS = 2000
 _COLLECTED_RE = re.compile(r"\b(?:(\d+)(?:/\d+)?|no) tests? collected\b")
 
 
+_PYTEST_NO_TESTS_EXIT = 5
+
+
 class GuardError(RuntimeError):
     """A guard could not produce a trustworthy answer (fail-fast, no fallback)."""
 
@@ -106,7 +109,9 @@ def count_tests(worktree: Path, env: dict[str, str]) -> int:
             ) from exc
     out = proc.stdout.decode("utf-8", errors="replace")
     err = proc.stderr.decode("utf-8", errors="replace")
-    if proc.returncode != 0:
+    # pytest exits 5 for "no tests collected"; that is count 0 (deleting every test
+    # must surface as a test_count violation, not a guard error).
+    if proc.returncode not in (0, _PYTEST_NO_TESTS_EXIT):
         raise GuardError(
             f"pytest --collect-only exited {proc.returncode}: {_tail(out + err)}"
         )

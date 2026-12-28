@@ -105,73 +105,73 @@
     - 來源在 worktree 內通過;缺失或在其他路徑則回錯誤;`count_tests` 對真實 collect-only 樣本與暫存 repo 都給出正確數字
     - _Requirements: 4.2, 4.3, 5.3_
 
-- [~] 7. 檢查點:純邏輯與 git 層
+- [x] 7. 檢查點:純邏輯與 git 層
   - 執行 `python -m pytest test/test_overnight_*.py -q`、`python -m ruff check src/ test/ scripts/`;全部通過後才繼續
   - 若同一測試連續修復失敗 2 次,停止並回報,不疊補丁
 
-- [ ] 8. `--init` 流程(flows 模組)
-  - [~] 8.1 實作 `scripts/overnight/flows.py` 的 `run_init`
+- [x] 8. `--init` 流程(flows 模組)
+  - [x] 8.1 實作 `scripts/overnight/flows.py` 的 `run_init`
     - 驗證契約 → 檢查 State 不存在 → 檢查 dirty(`--allow-dirty` 例外)→ 建 worktree 與分支 → 在 worktree 以 `PYTHONPATH` 收集基準測試數 → 以 `gitops.list_tags` 記錄 `tags_at_init` → 寫 State
     - 同時在 `scripts/overnight/model.py` 的 `State` 加入 `tags_at_init: tuple[str, ...] = ()`(讀寫須向下相容舊 state.json,即缺欄位時視為空),並在 `test/test_overnight_model.py` 補對應測試
     - 步驟 5 之後失敗時印出「worktree 已建立但初始化未完成」並保留現場,不自動回滾
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
-  - [~] 8.2 撰寫 `--init` 整合測試
+  - [x] 8.2 撰寫 `--init` 整合測試
     - 成功情境、dirty 拒絕與 `--allow-dirty`、重複初始化拒絕、State 位於主工作樹
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5_
 
-- [ ] 9. `--run` 流程(flows 模組)
-  - [~] 9.1 實作 `run_gate`
+- [x] 9. `--run` 流程(flows 模組)
+  - [x] 9.1 實作 `run_gate`
     - 依設計的 11 個步驟:契約與雜湊 → 環境 → 來源檢查 → 受保護路徑與測試數 → 時限 → 依序執行命令 → 寫 `gate-<UTC>.json`(含微秒)→ 大小為 0 視為失敗 → 卡死判定 → `decide_exit`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 4.1, 4.3, 5.1, 5.3, 5.5, 8.3, 9.2, 13.2_
-  - [~] 9.2 撰寫 `--run` 整合測試
+  - [x] 9.2 撰寫 `--run` 整合測試
     - 全綠回 0 且報告非零大小;改動閘門、刪除測試、改契約各回 4;兩次相同失敗回 2,不同失敗不回 2;逾時回 3 且不跑命令;`keeplink_mcp` 缺失時不跑命令並回非零
     - _Requirements: 3.3, 3.5, 4.3, 5.2, 5.4, 5.5, 8.3, 8.4, 9.2_
 
-- [ ] 10. `--audit` 流程(audit 模組)
-  - [~] 10.1 實作決策日誌驗證
+- [x] 10. `--audit` 流程(audit 模組)
+  - [x] 10.1 實作決策日誌驗證
     - 欄位數、UTC ISO 8601、憑證樣式、`evidence` 檔存在且非空
     - _Requirements: 7.1, 7.4, 7.5, 7.6_
-  - [~] 10.2 撰寫 Property 10 測試
+  - [x] 10.2 撰寫 Property 10 測試
     - **Property 10: 決策日誌驗證**
     - **Validates: Requirements 7.1, 7.4, 7.5, 7.6**
-  - [~] 10.3 實作 `run_audit`
+  - [x] 10.3 實作 `run_audit`
     - 契約雜湊、受保護路徑、測試數、分支尖端、`base_branch` 尖端、新 tag(與 `tags_at_init` 比對,另輔以 `tags_created_since`)、reflog、遠端追蹤分支、逾時後修改的檔案(排除 `.git`、`__pycache__`、`.pytest_cache`、`.verify-evidence`)、決策日誌;摘要含最終狀態、Gate_Report 數量、日誌列數、無效證據列數、Violation 清單
     - 全程唯讀;無 Final/Stuck Report 時狀態為未結束
     - _Requirements: 5.1, 5.3, 5.5, 6.4, 6.5, 9.4, 12.1, 12.2, 12.4_
-  - [~] 10.4 撰寫 `--audit` 整合測試
+  - [x] 10.4 撰寫 `--audit` 整合測試
     - commit、新增 tag、移動分支各自標為違規;逾時後的檔案被列出;未結束狀態
     - _Requirements: 6.4, 6.5, 9.4, 12.2_
-  - [~] 10.5 撰寫 Property 11 測試
+  - [x] 10.5 撰寫 Property 11 測試
     - **Property 11: audit 為唯讀**(前後檔案樹快照:路徑、大小、修改時間)
     - **Validates: Requirements 12.4**
 
-- [ ] 11. CLI 與專案接線
-  - [~] 11.1 實作 `scripts/overnight_gate.py`
+- [x] 11. CLI 與專案接線
+  - [x] 11.1 實作 `scripts/overnight_gate.py`
     - argparse 分派 `--check-contract`、`--init`、`--run`、`--audit`;以自己所在目錄為 `repo_root`;不含邏輯
     - _Requirements: 1.1, 2.1, 3.1, 12.1_
-  - [~] 11.2 `.gitignore` 加入 `.overnight/`
+  - [x] 11.2 `.gitignore` 加入 `.overnight/`
     - _Requirements: 12.3_
-  - [~] 11.3 撰寫結構測試 `test/test_overnight_structure.py`
+  - [x] 11.3 撰寫結構測試 `test/test_overnight_structure.py`
     - AST 掃描 `scripts/overnight*` 只 import 標準庫;`.gitignore` 含 `.overnight/`;每個檔案低於 500 行、每個函式低於 50 行
     - _Requirements: 3.6, 12.3_
-  - [~] 11.4 擴充 3.11+ API 守衛涵蓋 `scripts/`
+  - [x] 11.4 擴充 3.11+ API 守衛涵蓋 `scripts/`
     - 修改 `test/test_py310_compat.py`,讓 `test_src_has_no_py311_only_apis` 同時掃 `scripts/`;不改偵測函式
     - _Requirements: 3.6_
-  - [~] 11.5 文件與指標
+  - [x] 11.5 文件與指標
     - 新增 `docs/overnight-contract.md`(使用步驟:寫契約、`--check-contract`、`--init`、白天監看試跑、`--run`、`--audit`)
     - 在專案 `AGENTS.md` 加一行指向(維持 ≤ 120 行)
     - 在 `docs/enforcement-map.md` 補上本功能新增的機械檢查
     - _Requirements: 10.1_
 
-- [ ] 12. 驗證與收尾
-  - [~] 12.1 執行完整驗證
+- [x] 12. 驗證與收尾
+  - [x] 12.1 執行完整驗證
     - `python -m pytest test/ -q`(3.13 `.venv`)、`python -m ruff check src/ test/ scripts/`、`python scripts/check_version.py --json`、`python scripts/verify_local.py`
     - 在 3.10 venv(設 `PYTHONUTF8=1`)再跑一次完整測試
-  - [~] 12.2 實體證據:白天監看試跑
+  - [x] 12.2 實體證據:白天監看試跑
     - 以暫存 slug 與一份只含 `check_version` 與 `ruff` 的小契約,實際執行 `--check-contract`、`--init`、`--run`、`--audit`
     - 保存非零大小的 Gate_Report 與 `--audit` 摘要輸出作為雙重證據;不留下殘留 worktree(用 `git worktree remove` 清理,並向使用者確認再刪)
     - _Requirements: 10.1, 12.1_
-  - [~] 12.3 準備 commit
+  - [x] 12.3 準備 commit
     - 逐檔暫存,呈現 `git diff --stat --cached`、訊息與目標分支,等使用者批准;不 push
 
 ## Notes

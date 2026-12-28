@@ -64,6 +64,31 @@ def test_non_utc_aware_datetime_normalized_to_utc(tmp_path):
     assert raw["started_at"].endswith("+00:00")
 
 
+def test_tags_at_init_roundtrip(tmp_path):
+    state = _make_state(tags_at_init=("v1.0.0", "v1.3.0"))
+    write_state(tmp_path, state)
+    raw = json.loads((tmp_path / STATE_FILENAME).read_text(encoding="utf-8"))
+    assert raw["tags_at_init"] == ["v1.0.0", "v1.3.0"]
+    loaded = read_state(tmp_path)
+    assert loaded == state
+    assert isinstance(loaded.tags_at_init, tuple)
+
+
+def test_tags_at_init_defaults_to_empty():
+    assert _make_state().tags_at_init == ()
+
+
+def test_legacy_state_without_tags_at_init_reads_as_empty(tmp_path):
+    write_state(tmp_path, _make_state(tags_at_init=("v9",)))
+    path = tmp_path / STATE_FILENAME
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    del raw["tags_at_init"]
+    path.write_text(json.dumps(raw), encoding="utf-8")
+    loaded = read_state(tmp_path)
+    assert loaded.tags_at_init == ()
+    assert loaded == _make_state()
+
+
 def test_second_write_raises_and_keeps_original(tmp_path):
     first = _make_state()
     write_state(tmp_path, first)
